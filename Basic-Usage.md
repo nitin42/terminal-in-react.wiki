@@ -21,7 +21,7 @@ class App extends Component {
           descriptions={{
             'open-google': 'opens google.com',
             showmsg: 'shows a message',
-            alert: 'alert', popup: 'alert'
+            popup: 'alert'
           }}
           msg="You can write anything here. Example - Hello! My name is Foo and I like Bar."
         />
