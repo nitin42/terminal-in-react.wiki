@@ -20,11 +20,9 @@ commands={{
 
 # Command Api (argz, printLine, runCommand)
 
- - ***argz***: an array of the input separated by spaces.
- - ***printLine***: a method to print output
- - **runCommand***
+## `argz`
+An array of the input separated by spaces.
 
-## `argz`an array of the input separated by spaces
 So for an input of `echo hello world` the arguments would be ['echo', 'hello', 'world'] this is in effect to
 simulate node's `process.argz`.
 
@@ -50,5 +48,100 @@ commands={{
 }}
 ```
 
-## 
+## `runCommand`
+This function is used to attempt and run another command. The input has to be a string.
 
+```jsx
+commands={{
+  'type-text': (argz, printLine, runCommand) => {
+    const text = argz.slice(1).join(' ');
+    printLine('');
+    for (let i = 0; i < text.length; i += 1) {
+      setTimeout(() => {
+        runCommand(`edit-line ${text.slice(0, i + 1)}`);
+      }, 115 * i);
+    }
+  }
+}}
+```
+
+# Advanced Usage
+Commands allow for more configuration allowing for command line options.
+
+```jsx
+{
+  somecmd: {
+    method: (argz, printLine, runCommand) => {
+      // run command
+    },
+    options: [
+    ]
+  }
+}
+```
+
+
+## Options
+Options are structured like so:
+
+```javascript
+{
+  options: [
+    {
+      name: 'required',
+      description: 'required',
+      defaultValue: 'optional'
+    }
+  ]
+}
+```
+
+## Method `argz`
+This is the only change to the api of the command function. The `argz` option changes to an object.
+
+The argz object will have a key for each option you describe as well as a key `_` that is an array of any text not belonging to an option.
+
+How this would look in the scope of a command.
+
+```jsx
+commands={{
+  request: {
+    method: (argz, printLine) => {
+      fetchum.request(false, argz.method, argz.url, JSON.parse(args.body))
+        .then((res) => printLine(res));
+    },
+    options: [
+      {
+         name: 'url',
+         description: 'Url to request',
+         defaultValue: ''
+      },
+      {
+         name: 'method',
+         description: 'Http method to use',
+         defaultValue: 'GET'
+      },
+      {
+         name: 'body',
+         description: 'Body to send',
+         defaultValue: '{}'
+      }
+    ]
+  },
+}}
+```
+
+## Usage
+The usage of advanced commands always gives you a `-h` and `--help` option that prints out the usage of the command.
+
+An example is the built in `edit-line`.
+
+```bash
+> edit-line --help
+  Usage: edit-line [options] 
+  
+  Options:
+  
+    -h, --help      Output usage information
+    -l, --line <n>  the line you want to edit. -1 is the last line (defaults to -1)
+```
