@@ -9,10 +9,6 @@ class App extends Component {
     return (
       <div>
         <Terminal
-          color="green"
-          backgroundColor="black"
-          barColor="black"
-          style={{ fontWeight: 'bold', fontSize: '1em' }}
           commands={{
             'open-google': () => window.open("https://www.google.com/", "_blank"),
             showmsg: this.showMsg,
@@ -23,7 +19,7 @@ class App extends Component {
             showmsg: 'shows a message',
             popup: 'alert'
           }}
-          msg="You can write anything here. Example - Hello! My name is Foo and I like Bar."
+          msg="Terminal loaded."
         />
       </div>
     );
