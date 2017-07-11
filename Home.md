@@ -4,17 +4,6 @@
 
 > A tiny component that renders a terminal
 
-## Install
-
-```
-npm install terminal-in-react --save
-```
-or if you use `yarn`
-
-```
-yarn add terminal-in-react
-```
-
 ## Usage
 
 
