@@ -3,7 +3,7 @@ import React, { Component } from 'react';
 import Terminal from 'terminal-in-react';
 
 class App extends Component {
-  showMsg = () => 'Hello World'
+  showMsg = () => 'Hello World';
 
   render() {
     return (
