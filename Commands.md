@@ -20,7 +20,7 @@ commands={{
 
 # Command Api (argz, printLine, runCommand)
 
-## `argz`
+## `args`
 An array of the input separated by spaces.
 
 So for an input of `echo hello world` the arguments would be ['echo', 'hello', 'world'] this is in effect to
@@ -28,7 +28,7 @@ simulate node's `process.argz`.
 
 ```jsx
 commands={{
-  sum: (argz) => {
+  sum: (args) => {
     return args.slice(1).reduce((sum, val) => (sum + val), 0);
   },
 }}
@@ -39,7 +39,7 @@ This function is used to print an output. This is very useful if you command is 
 
 ```jsx
 commands={{
-  fetch: (argz, printLine) => {
+  fetch: (args, printLine) => {
     fetch(args.slice(1).join(' '))
      .then(res => res.json())
      .then(res => printLine(res))
@@ -53,8 +53,8 @@ This function is used to attempt and run another command. The input has to be a 
 
 ```jsx
 commands={{
-  'type-text': (argz, printLine, runCommand) => {
-    const text = argz.slice(1).join(' ');
+  'type-text': (args, printLine, runCommand) => {
+    const text = args.slice(1).join(' ');
     printLine('');
     for (let i = 0; i < text.length; i += 1) {
       setTimeout(() => {
@@ -71,7 +71,7 @@ Commands allow for more configuration allowing for command line options.
 ```jsx
 {
   somecmd: {
-    method: (argz, printLine, runCommand) => {
+    method: (args, printLine, runCommand) => {
       // run command
     },
     options: [
@@ -96,18 +96,18 @@ Options are structured like so:
 }
 ```
 
-## Method `argz`
-This is the only change to the api of the command function. The `argz` option changes to an object.
+## Method `args`
+This is the only change to the api of the command function. The `args` option changes to an object.
 
-The argz object will have a key for each option you describe as well as a key `_` that is an array of any text not belonging to an option.
+The args object will have a key for each option you describe as well as a key `_` that is an array of any text not belonging to an option.
 
 How this would look in the scope of a command.
 
 ```jsx
 commands={{
   request: {
-    method: (argz, printLine) => {
-      fetchum.request(false, argz.method, argz.url, JSON.parse(args.body))
+    method: (args, printLine) => {
+      fetch(args.url, JSON.parse(args.body))
         .then((res) => printLine(res));
     },
     options: [
