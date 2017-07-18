@@ -18,13 +18,13 @@ commands={{
 }}
 ```
 
-# Command Api (argz, printLine, runCommand)
+# Command Api (args, printLine, runCommand)
 
 ## `args`
 An array of the input separated by spaces.
 
 So for an input of `echo hello world` the arguments would be ['echo', 'hello', 'world'] this is in effect to
-simulate node's `process.argz`.
+simulate node's `process.args`.
 
 ```jsx
 commands={{
