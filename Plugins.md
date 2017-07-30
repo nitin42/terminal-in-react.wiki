@@ -110,6 +110,19 @@ This method allows you to get a plugins public methods if you know the plugin na
 ie: The base code from the `node-eval-plugin` shows the use of this well.
 
 ```javascript
+...
+const parsePath = this.api.getPluginMethod(this.config.filesystem, 'parsePath');
+const readFile = this.api.getPluginMethod(this.config.filesystem, 'readFile');
+if (args._.length > 0) {
+  const path = parsePath(args._[0]);
+  const file = readFile(path);
+  ...
+}
+...
+```
+
+## `os`
+This is just a variable storing the current `os` of the machine you are on.
 
 # Base Plugin
 
